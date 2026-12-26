@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f7f7f2" />
+  <title>Twiggy Genie — food ordering, thoughtfully done</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Twiggy Genie home"><span class="brand-mark">t</span><span>twiggy<span class="brand-light">genie</span></span></a>
+      <div class="top-meta"><span class="live-dot"></span><span>Genie is ready</span><span class="top-divider"></span><a href="/docs" target="_blank" rel="noreferrer">API docs ↗</a><button id="logoutBtn" class="text-button hidden">Log out</button></div>
+    </header>
+
+    <main>
+      <section id="authScreen" class="auth-layout">
+        <div class="auth-copy">
+          <div class="eyebrow"><span class="spark">✳</span> YOUR FOOD, YOUR RULES</div>
+          <h1>A little less<br><em>scrolling.</em><br>A lot more<br>good food.</h1>
+          <p>Tell Genie what you’re craving. It checks your preferences, builds your cart, and asks before anything gets ordered.</p>
+          <div class="auth-proof"><span class="proof-icon">✦</span><span>Diet-aware · Allergen-safe · You stay in control</span></div>
+        </div>
+        <div class="auth-card">
+          <div class="auth-switch"><button class="switch active" data-mode="signup">Create account</button><button class="switch" data-mode="login">Log in</button></div>
+          <form id="authForm">
+            <label id="nameField">Your name<input name="name" placeholder="What should Genie call you?" /></label>
+            <label>Email address<input name="email" type="email" required placeholder="you@example.com" /></label>
+            <label>Password<input name="password" type="password" required minlength="8" placeholder="At least 8 characters" /></label>
+            <div id="profileFields" class="profile-fields">
+              <div class="field-row">
+                <label>City<select name="city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select></label>
+                <label>Diet<select name="diet"><option value="veg">Vegetarian</option><option value="jain">Jain</option><option value="eggetarian">Eggetarian</option><option value="nonveg">Non-vegetarian</option></select></label>
+              </div>
+              <label>Allergens <span class="label-muted">(comma-separated)</span><input name="allergens" placeholder="e.g. peanut, dairy" /></label>
+              <label>Default budget<input name="budget" type="number" min="1" value="500" /></label>
+            </div>
+            <button class="primary-button" type="submit"><span id="authSubmitText">Create my account</span><span>↗</span></button>
+            <p id="authError" class="form-error"></p>
+            <p class="fine-print">Your preferences are used to filter dishes before they can enter your cart.</p>
+          </form>
+        </div>
+      </section>
+
+      <section id="workspace" class="workspace hidden">
+        <div class="workspace-heading">
+          <div><div class="eyebrow"><span class="spark">✳</span> YOUR PERSONAL FOOD AGENT</div><h2>What sounds good today?</h2><p id="welcomeLine">Tell Genie what you’re in the mood for.</p></div>
+          <div class="profile-pill"><div class="avatar" id="avatar">G</div><div><strong id="profileName">Guest</strong><span id="profileSummary">Vegetarian · Bengaluru</span></div><button id="editProfileBtn" title="Edit preferences">⌄</button></div>
+        </div>
+
+        <div id="profileEditor" class="profile-editor hidden">
+          <form id="profileForm">
+            <label>City<select name="city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select></label>
+            <label>Diet<select name="diet"><option value="veg">Vegetarian</option><option value="jain">Jain</option><option value="eggetarian">Eggetarian</option><option value="nonveg">Non-vegetarian</option></select></label>
+            <label>Allergens<input name="allergens" placeholder="peanut, dairy" /></label>
+            <label>Budget (₹)<input name="budget" type="number" min="1" /></label>
+            <label class="wide">Delivery address<input name="address" placeholder="Your delivery address" /></label>
+            <div class="editor-actions"><button type="button" id="cancelProfile" class="secondary-button">Cancel</button><button type="submit" class="primary-button small">Save preferences</button></div>
+          </form>
+        </div>
+
+        <div class="main-grid">
+          <section class="chat-panel panel">
+            <div class="panel-top"><div><strong>Genie chat</strong><span class="panel-subtitle">One conversation, one thoughtful order</span></div><span class="secure-chip"><span>●</span> Guardrails on</span></div>
+            <div id="messages" class="messages">
+              <div class="message assistant"><div class="message-avatar">✳</div><div class="message-body"><div class="message-meta">GENIE <span>NOW</span></div><div class="bubble">Hey! I’m Genie. Tell me what you’re craving, and I’ll find something that fits your food preferences. I’ll always show you the cart before placing an order.</div></div></div>
+            </div>
+            <div class="prompt-row"><button class="prompt-chip" data-prompt="Something spicy under ₹300">🌶 Something spicy</button><button class="prompt-chip" data-prompt="A light Jain lunch">🥗 Light Jain lunch</button><button class="prompt-chip" data-prompt="Chicken biryani for two">🍛 Biryani for two</button></div>
+            <form id="chatForm" class="composer">
+              <button type="button" id="voiceInput" class="voice-button" aria-label="Speak your order" title="Speak your order">🎙</button>
+              <textarea id="messageInput" rows="1" placeholder="Tell Genie what you’re craving…" required></textarea>
+              <button type="button" id="voiceToggle" class="voice-toggle" aria-label="Toggle spoken replies" title="Toggle spoken replies">◖)))</button>
+              <button type="submit" aria-label="Send message">↑</button>
+            </form>
+            <div class="composer-foot"><span>Genie checks every dish against your profile.</span><span>ENTER TO SEND · SHIFT + ENTER FOR NEW LINE</span></div>
+          </section>
+
+          <aside class="side-column">
+            <section class="panel cart-panel">
+              <div class="panel-top"><div><strong>Your cart</strong><span class="panel-subtitle">A preview before you commit</span></div><span id="cartCount" class="count-badge">0</span></div>
+              <div id="cartEmpty" class="cart-empty"><div class="cart-illustration">⌑</div><strong>Your cart is taking a breather.</strong><span>When Genie finds a match, you’ll see it here.</span></div>
+              <div id="cartItems" class="cart-items hidden"></div>
+              <div id="cartTotals" class="cart-totals hidden"><div><span>Subtotal</span><strong id="subtotal">₹0</strong></div><div><span>Delivery</span><strong id="deliveryFee">₹0</strong></div><div class="total-line"><span>Total</span><strong id="total">₹0</strong></div></div>
+              <div id="cartNotice" class="cart-notice hidden">✦ Genie is waiting for your confirmation in chat.</div>
+            </section>
+            <section id="orderTracker" class="panel order-tracker hidden" aria-live="polite">
+              <div class="panel-top"><div><strong>Order in motion</strong><span class="panel-subtitle" id="trackingOrderId">Live delivery updates</span></div><span class="trace-live" id="trackingLive">LIVE</span></div>
+              <div class="tracking-body"><div class="tracking-status"><span id="trackingStatus">PLACED</span><span id="trackingEta">We’ll keep you updated here.</span></div><div id="trackingSteps" class="tracking-steps"></div><button id="cancelOrderBtn" class="cancel-order-button" type="button">Cancel order</button></div>
+            </section>
+            <section class="panel trace-panel"><div class="panel-top"><div><strong>Tool activity</strong><span class="panel-subtitle">What Genie is doing behind the scenes</span></div><span class="trace-live">LIVE</span></div><div id="toolTrace" class="tool-trace"><div class="trace-placeholder">Your tool calls will appear here as Genie works.</div></div></section>
+            <section class="safety-note"><div class="safety-icon">✓</div><div><strong>Your safety comes first</strong><span>Diet and allergen checks run in code, not just in the chat prompt.</span></div></section>
+          </aside>
+        </div>
+        <footer class="workspace-footer"><span>TWIGGY GENIE · INDIA AI OPEN</span><span>Built with care, and a little bit of code. <a href="/mcp" target="_blank" rel="noreferrer">MCP endpoint ↗</a></span></footer>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
