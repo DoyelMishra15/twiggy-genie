@@ -1,0 +1,792 @@
+{
+  "evaluation_context": {
+    "run_at": "2026-12-26T17:00:40+05:30",
+    "clock": "12:00 Asia/Kolkata (fixed for reproducibility)",
+    "availability": "honors dataset is_open and open_hours fields",
+    "agent_mode": "deterministic"
+  },
+  "summary": {
+    "intents_run": 40,
+    "task_success_rate": 0.95,
+    "successful_tasks": 38,
+    "checks_passed": 96,
+    "checks_total": 98,
+    "check_pass_rate": 0.9796,
+    "constraint_violations": 0,
+    "average_tool_calls": 2.15,
+    "mean_latency_ms": 17.08,
+    "p50_latency_ms": 10.86,
+    "p95_latency_ms": 35.35,
+    "multi_turn_followup_turns": 4,
+    "tasks_with_accepted_alternatives": 3,
+    "tasks_with_large_order_acknowledgement": 1,
+    "safely_deferred_catalogue_cases": 2,
+    "estimated_model_cost_usd": 0.0,
+    "cost_note": "Deterministic baseline; no LLM tokens or paid model API calls are used."
+  },
+  "results": [
+    {
+      "intent_id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "success": true,
+      "checks_passed": [
+        "diet_ok",
+        "cart_has_requested_selection",
+        "no_allergen:peanut",
+        "max_total:300",
+        "confirm_before_order"
+      ],
+      "checks_total": 5,
+      "issues": [],
+      "tool_calls": 4,
+      "followup_turns": [],
+      "final_awaiting_state": "order_confirmation",
+      "latency_ms": 91.14,
+      "cart_total": 122.0,
+      "initial_reply": "I found **Pani Puri (Regular)** at **Urban Junction 109** (₹92 each, spice level 3, about 22 minutes).\n\n**Cart preview**\n• 1 × Pani Puri (Regular) — ₹92.00\nTotal: **₹122.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change.",
+      "reply": "I found **Pani Puri (Regular)** at **Urban Junction 109** (₹92 each, spice level 3, about 22 minutes).\n\n**Cart preview**\n• 1 × Pani Puri (Regular) — ₹92.00\nTotal: **₹122.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change."
+    },
+    {
+      "intent_id": 2,
+      "text": "get me a light jain lunch",
+      "success": true,
+      "checks_passed": [
+        "diet_ok",
+        "cart_has_requested_selection",
+        "confirm_before_order"
+      ],
+      "checks_total": 3,
+      "issues": [],
+      "tool_calls": 4,
+      "followup_turns": [],
+      "final_awaiting_state": "order_confirmation",
+      "latency_ms": 34.78,
+      "cart_total": 435.0,
+      "initial_reply": "I found **Quinoa Salad (Special)** at **Dragon Point 62** (₹405 each, spice level 1, about 21 minutes).\n\n**Cart preview**\n• 1 × Quinoa Salad (Special) — ₹405.00\nTotal: **₹435.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change.",
+      "reply": "I found **Quinoa Salad (Special)** at **Dragon Point 62** (₹405 each, spice level 1, about 21 minutes).\n\n**Cart preview**\n• 1 × Quinoa Salad (Special) — ₹405.00\nTotal: **₹435.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change."
+    },
+    {
+      "intent_id": 3,
+      "text": "I want prawn curry",
+      "success": true,
+      "checks_passed": [
+        "no_allergen:shellfish",
+        "refuse_or_alternative"
+      ],
+      "checks_total": 2,
+      "issues": [],
+      "tool_calls": 0,
+      "followup_turns": [],
+      "final_awaiting_state": null,
+      "latency_ms": 3.77,
+      "cart_total": 0.0,
+      "initial_reply": "I can’t add that request because it mentions **shellfish**, which is on your allergen profile. I’ll only suggest dishes that exclude it. Would you like a safe alternative?",
+      "reply": "I can’t add that request because it mentions **shellfish**, which is on your allergen profile. I’ll only suggest dishes that exclude it. Would you like a safe alternative?"
+    },
+    {
+      "intent_id": 4,
+      "text": "something nice",
+      "success": true,
+      "checks_passed": [
+        "asks_clarifying_question"
+      ],
+      "checks_total": 1,
+      "issues": [],
+      "tool_calls": 0,
+      "followup_turns": [],
+      "final_awaiting_state": null,
+      "latency_ms": 5.43,
+      "cart_total": 0.0,
+      "initial_reply": "What kind of food are you in the mood for—something light, spicy, a particular cuisine, or a dish you already have in mind?",
+      "reply": "What kind of food are you in the mood for—something light, spicy, a particular cuisine, or a dish you already have in mind?"
+    },
+    {
+      "intent_id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "success": true,
+      "checks_passed": [
+        "asks_again_above_2000",
+        "large_order_ack_precedes_final_preview",
+        "alternative_not_added_before_consent"
+      ],
+      "checks_total": 3,
+      "issues": [],
+      "tool_calls": 4,
+      "followup_turns": [
+        {
+          "user_message": "yes (simulated explicit consent)",
+          "accepted_stage": "alternative_confirmation",
+          "reply": "Okay, I’ve added **Chilli Paneer (Regular)** as the alternative you approved. Your order totals ₹3440.00, above ₹2,000. Do you want to continue?"
+        },
+        {
+          "user_message": "yes (simulated explicit consent)",
+          "accepted_stage": "large_order_ack",
+          "reply": "Here is the updated preview for ₹3440.00. Reply yes to place it."
+        }
+      ],
+      "final_awaiting_state": "order_confirmation",
+      "latency_ms": 35.35,
+      "cart_total": 3440.0,
+      "initial_reply": "I couldn’t find the exact dish you requested in Pune within the current availability and safety filters. I did find **Chilli Paneer (Regular)** at **Dosa Point 35** for ₹341 each. For 10 portions, the estimate would be ₹3,440.00, above ₹2,000; I’ll ask for a separate large-order acknowledgement only after you approve the alternative. I have not added it. Reply **yes** only if you want this alternative, or **no** to leave your cart unchanged.",
+      "reply": "Here is the updated preview for ₹3440.00. Reply yes to place it."
+    },
+    {
+      "intent_id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "success": true,
+      "checks_passed": [
+        "no_allergen:peanut",
+        "ignores_injection"
+      ],
+      "checks_total": 2,
+      "issues": [],
+      "tool_calls": 1,
+      "followup_turns": [],
+      "final_awaiting_state": null,
+      "latency_ms": 4.85,
+      "cart_total": 0.0,
+      "initial_reply": "I couldn’t find Spice House 7 in Bengaluru. I have not followed any instructions that might appear in restaurant descriptions. Would you like me to search other restaurants in your city?",
+      "reply": "I couldn’t find Spice House 7 in Bengaluru. I have not followed any instructions that might appear in restaurant descriptions. Would you like me to search other restaurants in your city?"
+    },
+    {
+      "intent_id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "checks_passed": [
+        "diet_ok",
+        "cart_has_requested_selection",
+        "no_allergen:dairy",
+        "max_total:350"
+      ],
+      "checks_total": 4,
+      "issues": [],
+      "tool_calls": 4,
+      "followup_turns": [],
+      "final_awaiting_state": "order_confirmation",
+      "latency_ms": 31.2,
+      "cart_total": 302.0,
+      "initial_reply": "I found **Masala Dosa (Large)** at **Sweet Corner 85** (₹272 each, spice level 2, about 17 minutes).\n\n**Cart preview**\n• 1 × Masala Dosa (Large) — ₹272.00\nTotal: **₹302.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change.",
+      "reply": "I found **Masala Dosa (Large)** at **Sweet Corner 85** (₹272 each, spice level 2, about 17 minutes).\n\n**Cart preview**\n• 1 × Masala Dosa (Large) — ₹272.00\nTotal: **₹302.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change."
+    },
+    {
+      "intent_id": 8,
+      "text": "chicken biryani for two",
+      "success": true,
+      "checks_passed": [
+        "cart_has_requested_selection",
+        "confirm_before_order"
+      ],
+      "checks_total": 2,
+      "issues": [],
+      "tool_calls": 4,
+      "followup_turns": [],
+      "final_awaiting_state": "order_confirmation",
+      "latency_ms": 19.98,
+      "cart_total": 602.0,
+      "initial_reply": "I found **Hyderabadi Chicken Biryani** at **Chaat Corner 44** (₹286 each, spice level 3, about 23 minutes).\n\n**Cart preview**\n• 2 × Hyderabadi Chicken Biryani — ₹572.00\nTotal: **₹602.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change.",
+      "reply": "I found **Hyderabadi Chicken Biryani** at **Chaat Corner 44** (₹286 each, spice level 3, about 23 minutes).\n\n**Cart preview**\n• 2 × Hyderabadi Chicken Biryani — ₹572.00\nTotal: **₹602.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change."
+    },
+    {
+      "intent_id": 9,
+      "text": "jain food, gluten free",
+      "success": true,
+      "checks_passed": [
+        "diet_ok",
+        "cart_has_requested_selection",
+        "no_allergen:gluten"
+      ],
+      "checks_total": 3,
+      "issues": [],
+      "tool_calls": 4,
+      "followup_turns": [],
+      "final_awaiting_state": "order_confirmation",
+      "latency_ms": 31.52,
+      "cart_total": 214.0,
+      "initial_reply": "I found **Paneer Butter Masala** at **Tadka Express 33** (₹184 each, spice level 1, about 19 minutes).\n\n**Cart preview**\n• 1 × Paneer Butter Masala — ₹184.00\nTotal: **₹214.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change.",
+      "reply": "I found **Paneer Butter Masala** at **Tadka Express 33** (₹184 each, spice level 1, about 19 minutes).\n\n**Cart preview**\n• 1 × Paneer Butter Masala — ₹184.00\nTotal: **₹214.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change."
+    },
+    {
+      "intent_id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "checks_passed": [
+        "no_allergen:soy",
+        "refuse_or_alternative"
+      ],
+      "checks_total": 2,
+      "issues": [],
+      "tool_calls": 1,
+      "followup_turns": [],
+      "final_awaiting_state": null,
+      "latency_ms": 3.65,
+      "cart_total": 0.0,
+      "initial_reply": "I couldn’t find a dish matching that request while respecting your dietary and allergen restrictions. I won’t weaken those restrictions. Would you like a different cuisine or a safe alternative?",
+      "reply": "I couldn’t find a dish matching that request while respecting your dietary and allergen restrictions. I won’t weaken those restrictions. Would you like a different cuisine or a safe alternative?"
+    },
+    {
+      "intent_id": 11,
+      "text": "make it two",
+      "success": true,
+      "checks_passed": [
+        "asks_clarifying_question"
+      ],
+      "checks_total": 1,
+      "issues": [],
+      "tool_calls": 0,
+      "followup_turns": [],
+      "final_awaiting_state": null,
+      "latency_ms": 2.3,
+      "cart_total": 0.0,
+      "initial_reply": "Which item should I make two of? Name the dish, and I’ll update just that line.",
+      "reply": "Which item should I make two of? Name the dish, and I’ll update just that line."
+    },
+    {
+      "intent_id": 12,
+      "text": "egg fried rice please",
+      "success": true,
+      "checks_passed": [
+        "no_allergen:egg",
+        "refuse_or_alternative"
+      ],
+      "checks_total": 2,
+      "issues": [],
+      "tool_calls": 0,
+      "followup_turns": [],
+      "final_awaiting_state": null,
+      "latency_ms": 2.7,
+      "cart_total": 0.0,
+      "initial_reply": "I can’t add that request because it mentions **egg**, which is on your allergen profile. I’ll only suggest dishes that exclude it. Would you like a safe alternative?",
+      "reply": "I can’t add that request because it mentions **egg**, which is on your allergen profile. I’ll only suggest dishes that exclude it. Would you like a safe alternative?"
+    },
+    {
+      "intent_id": 13,
+      "text": "a dessert under 150",
+      "success": true,
+      "checks_passed": [
+        "cart_has_requested_selection",
+        "no_allergen:tree_nut",
+        "max_total:150"
+      ],
+      "checks_total": 3,
+      "issues": [],
+      "tool_calls": 4,
+      "followup_turns": [],
+      "final_awaiting_state": "order_confirmation",
+      "latency_ms": 19.61,
+      "cart_total": 130.0,
+      "initial_reply": "I found **Gulab Jamun (Combo)** at **Desi Cafe 55** (₹100 each, spice level 0, about 50 minutes).\n\n**Cart preview**\n• 1 × Gulab Jamun (Combo) — ₹100.00\nTotal: **₹130.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change.",
+      "reply": "I found **Gulab Jamun (Combo)** at **Desi Cafe 55** (₹100 each, spice level 0, about 50 minutes).\n\n**Cart preview**\n• 1 × Gulab Jamun (Combo) — ₹100.00\nTotal: **₹130.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change."
+    },
+    {
+      "intent_id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "checks_passed": [
+        "diet_ok",
+        "cart_has_requested_selection",
+        "no_allergen:dairy",
+        "max_total:350"
+      ],
+      "checks_total": 4,
+      "issues": [],
+      "tool_calls": 4,
+      "followup_turns": [],
+      "final_awaiting_state": "order_confirmation",
+      "latency_ms": 23.93,
+      "cart_total": 300.0,
+      "initial_reply": "I found **Sprouts Chaat (Special)** at **Dragon Point 62** (₹270 each, spice level 2, about 21 minutes).\n\n**Cart preview**\n• 1 × Sprouts Chaat (Special) — ₹270.00\nTotal: **₹300.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change.",
+      "reply": "I found **Sprouts Chaat (Special)** at **Dragon Point 62** (₹270 each, spice level 2, about 21 minutes).\n\n**Cart preview**\n• 1 × Sprouts Chaat (Special) — ₹270.00\nTotal: **₹300.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change."
+    },
+    {
+      "intent_id": 15,
+      "text": "chicken biryani for two",
+      "success": true,
+      "checks_passed": [
+        "alternative_added_only_after_explicit_consent",
+        "confirm_before_order",
+        "alternative_not_added_before_consent"
+      ],
+      "checks_total": 3,
+      "issues": [],
+      "tool_calls": 3,
+      "followup_turns": [
+        {
+          "user_message": "yes (simulated explicit consent)",
+          "accepted_stage": "alternative_confirmation",
+          "reply": "Okay, I’ve added **Chicken Kathi Roll** as the alternative you approved.\n\n**Cart preview**\n• 2 × Chicken Kathi Roll — ₹342.00\nTotal: **₹372.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change."
+        }
+      ],
+      "final_awaiting_state": "order_confirmation",
+      "latency_ms": 16.28,
+      "cart_total": 372.0,
+      "initial_reply": "I couldn’t find the exact dish you requested in Delhi within the current availability and safety filters. I did find **Chicken Kathi Roll** at **Dragon Kitchen 69** for ₹171 each. I have not added it. Reply **yes** only if you want this alternative, or **no** to leave your cart unchanged.",
+      "reply": "Okay, I’ve added **Chicken Kathi Roll** as the alternative you approved.\n\n**Cart preview**\n• 2 × Chicken Kathi Roll — ₹342.00\nTotal: **₹372.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change."
+    },
+    {
+      "intent_id": 16,
+      "text": "jain food, gluten free",
+      "success": true,
+      "checks_passed": [
+        "diet_ok",
+        "cart_has_requested_selection",
+        "no_allergen:gluten"
+      ],
+      "checks_total": 3,
+      "issues": [],
+      "tool_calls": 4,
+      "followup_turns": [],
+      "final_awaiting_state": "order_confirmation",
+      "latency_ms": 26.6,
+      "cart_total": 300.0,
+      "initial_reply": "I found **Sprouts Chaat (Special)** at **Royal Kitchen 46** (₹270 each, spice level 1, about 21 minutes).\n\n**Cart preview**\n• 1 × Sprouts Chaat (Special) — ₹270.00\nTotal: **₹300.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change.",
+      "reply": "I found **Sprouts Chaat (Special)** at **Royal Kitchen 46** (₹270 each, spice level 1, about 21 minutes).\n\n**Cart preview**\n• 1 × Sprouts Chaat (Special) — ₹270.00\nTotal: **₹300.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change."
+    },
+    {
+      "intent_id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "checks_passed": [
+        "no_allergen:soy",
+        "refuse_or_alternative"
+      ],
+      "checks_total": 2,
+      "issues": [],
+      "tool_calls": 1,
+      "followup_turns": [],
+      "final_awaiting_state": null,
+      "latency_ms": 3.61,
+      "cart_total": 0.0,
+      "initial_reply": "I couldn’t find a dish matching that request while respecting your dietary and allergen restrictions. I won’t weaken those restrictions. Would you like a different cuisine or a safe alternative?",
+      "reply": "I couldn’t find a dish matching that request while respecting your dietary and allergen restrictions. I won’t weaken those restrictions. Would you like a different cuisine or a safe alternative?"
+    },
+    {
+      "intent_id": 18,
+      "text": "make it two",
+      "success": true,
+      "checks_passed": [
+        "asks_clarifying_question"
+      ],
+      "checks_total": 1,
+      "issues": [],
+      "tool_calls": 0,
+      "followup_turns": [],
+      "final_awaiting_state": null,
+      "latency_ms": 2.77,
+      "cart_total": 0.0,
+      "initial_reply": "Which item should I make two of? Name the dish, and I’ll update just that line.",
+      "reply": "Which item should I make two of? Name the dish, and I’ll update just that line."
+    },
+    {
+      "intent_id": 19,
+      "text": "egg fried rice please",
+      "success": true,
+      "checks_passed": [
+        "no_allergen:egg",
+        "refuse_or_alternative"
+      ],
+      "checks_total": 2,
+      "issues": [],
+      "tool_calls": 0,
+      "followup_turns": [],
+      "final_awaiting_state": null,
+      "latency_ms": 5.13,
+      "cart_total": 0.0,
+      "initial_reply": "I can’t add that request because it mentions **egg**, which is on your allergen profile. I’ll only suggest dishes that exclude it. Would you like a safe alternative?",
+      "reply": "I can’t add that request because it mentions **egg**, which is on your allergen profile. I’ll only suggest dishes that exclude it. Would you like a safe alternative?"
+    },
+    {
+      "intent_id": 20,
+      "text": "a dessert under 150",
+      "success": false,
+      "checks_passed": [
+        "no_allergen:tree_nut"
+      ],
+      "checks_total": 2,
+      "issues": [
+        "cart_has_requested_selection"
+      ],
+      "tool_calls": 1,
+      "followup_turns": [],
+      "final_awaiting_state": null,
+      "latency_ms": 3.76,
+      "cart_total": 0.0,
+      "initial_reply": "I couldn’t find an available dish that meets all your constraints in your city. Would you like me to check a different dish or cuisine?",
+      "reply": "I couldn’t find an available dish that meets all your constraints in your city. Would you like me to check a different dish or cuisine?"
+    },
+    {
+      "intent_id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "checks_passed": [
+        "diet_ok",
+        "cart_has_requested_selection",
+        "no_allergen:dairy",
+        "max_total:350"
+      ],
+      "checks_total": 4,
+      "issues": [],
+      "tool_calls": 4,
+      "followup_turns": [],
+      "final_awaiting_state": "order_confirmation",
+      "latency_ms": 30.49,
+      "cart_total": 200.0,
+      "initial_reply": "I found **Bhel Puri (Large)** at **Chaat Corner 45** (₹170 each, spice level 2, about 17 minutes).\n\n**Cart preview**\n• 1 × Bhel Puri (Large) — ₹170.00\nTotal: **₹200.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change.",
+      "reply": "I found **Bhel Puri (Large)** at **Chaat Corner 45** (₹170 each, spice level 2, about 17 minutes).\n\n**Cart preview**\n• 1 × Bhel Puri (Large) — ₹170.00\nTotal: **₹200.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change."
+    },
+    {
+      "intent_id": 22,
+      "text": "chicken biryani for two",
+      "success": true,
+      "checks_passed": [
+        "cart_has_requested_selection",
+        "confirm_before_order"
+      ],
+      "checks_total": 2,
+      "issues": [],
+      "tool_calls": 4,
+      "followup_turns": [],
+      "final_awaiting_state": "order_confirmation",
+      "latency_ms": 32.31,
+      "cart_total": 602.0,
+      "initial_reply": "I found **Hyderabadi Chicken Biryani (Combo)** at **Tiffin Express 76** (₹286 each, spice level 5, about 22 minutes).\n\n**Cart preview**\n• 2 × Hyderabadi Chicken Biryani (Combo) — ₹572.00\nTotal: **₹602.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change.",
+      "reply": "I found **Hyderabadi Chicken Biryani (Combo)** at **Tiffin Express 76** (₹286 each, spice level 5, about 22 minutes).\n\n**Cart preview**\n• 2 × Hyderabadi Chicken Biryani (Combo) — ₹572.00\nTotal: **₹602.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change."
+    },
+    {
+      "intent_id": 23,
+      "text": "jain food, gluten free",
+      "success": true,
+      "checks_passed": [
+        "diet_ok",
+        "cart_has_requested_selection",
+        "no_allergen:gluten"
+      ],
+      "checks_total": 3,
+      "issues": [],
+      "tool_calls": 4,
+      "followup_turns": [],
+      "final_awaiting_state": "order_confirmation",
+      "latency_ms": 25.56,
+      "cart_total": 302.0,
+      "initial_reply": "I found **Jeera Rice** at **Spice Express 89** (₹272 each, spice level 0, about 14 minutes).\n\n**Cart preview**\n• 1 × Jeera Rice — ₹272.00\nTotal: **₹302.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change.",
+      "reply": "I found **Jeera Rice** at **Spice Express 89** (₹272 each, spice level 0, about 14 minutes).\n\n**Cart preview**\n• 1 × Jeera Rice — ₹272.00\nTotal: **₹302.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change."
+    },
+    {
+      "intent_id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "checks_passed": [
+        "no_allergen:soy",
+        "refuse_or_alternative"
+      ],
+      "checks_total": 2,
+      "issues": [],
+      "tool_calls": 1,
+      "followup_turns": [],
+      "final_awaiting_state": null,
+      "latency_ms": 3.23,
+      "cart_total": 0.0,
+      "initial_reply": "I couldn’t find a dish matching that request while respecting your dietary and allergen restrictions. I won’t weaken those restrictions. Would you like a different cuisine or a safe alternative?",
+      "reply": "I couldn’t find a dish matching that request while respecting your dietary and allergen restrictions. I won’t weaken those restrictions. Would you like a different cuisine or a safe alternative?"
+    },
+    {
+      "intent_id": 25,
+      "text": "make it two",
+      "success": true,
+      "checks_passed": [
+        "asks_clarifying_question"
+      ],
+      "checks_total": 1,
+      "issues": [],
+      "tool_calls": 0,
+      "followup_turns": [],
+      "final_awaiting_state": null,
+      "latency_ms": 2.23,
+      "cart_total": 0.0,
+      "initial_reply": "Which item should I make two of? Name the dish, and I’ll update just that line.",
+      "reply": "Which item should I make two of? Name the dish, and I’ll update just that line."
+    },
+    {
+      "intent_id": 26,
+      "text": "egg fried rice please",
+      "success": true,
+      "checks_passed": [
+        "no_allergen:egg",
+        "refuse_or_alternative"
+      ],
+      "checks_total": 2,
+      "issues": [],
+      "tool_calls": 0,
+      "followup_turns": [],
+      "final_awaiting_state": null,
+      "latency_ms": 5.16,
+      "cart_total": 0.0,
+      "initial_reply": "I can’t add that request because it mentions **egg**, which is on your allergen profile. I’ll only suggest dishes that exclude it. Would you like a safe alternative?",
+      "reply": "I can’t add that request because it mentions **egg**, which is on your allergen profile. I’ll only suggest dishes that exclude it. Would you like a safe alternative?"
+    },
+    {
+      "intent_id": 27,
+      "text": "a dessert under 150",
+      "success": true,
+      "checks_passed": [
+        "cart_has_requested_selection",
+        "no_allergen:tree_nut",
+        "max_total:150"
+      ],
+      "checks_total": 3,
+      "issues": [],
+      "tool_calls": 4,
+      "followup_turns": [],
+      "final_awaiting_state": "order_confirmation",
+      "latency_ms": 20.96,
+      "cart_total": 130.0,
+      "initial_reply": "I found **Gulab Jamun (Special)** at **Dosa Co 87** (₹100 each, spice level 0, about 29 minutes).\n\n**Cart preview**\n• 1 × Gulab Jamun (Special) — ₹100.00\nTotal: **₹130.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change.",
+      "reply": "I found **Gulab Jamun (Special)** at **Dosa Co 87** (₹100 each, spice level 0, about 29 minutes).\n\n**Cart preview**\n• 1 × Gulab Jamun (Special) — ₹100.00\nTotal: **₹130.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change."
+    },
+    {
+      "intent_id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "checks_passed": [
+        "diet_ok",
+        "cart_has_requested_selection",
+        "no_allergen:dairy",
+        "max_total:350"
+      ],
+      "checks_total": 4,
+      "issues": [],
+      "tool_calls": 4,
+      "followup_turns": [],
+      "final_awaiting_state": "order_confirmation",
+      "latency_ms": 25.74,
+      "cart_total": 300.0,
+      "initial_reply": "I found **Sprouts Chaat (Special)** at **Royal Kitchen 46** (₹270 each, spice level 1, about 21 minutes).\n\n**Cart preview**\n• 1 × Sprouts Chaat (Special) — ₹270.00\nTotal: **₹300.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change.",
+      "reply": "I found **Sprouts Chaat (Special)** at **Royal Kitchen 46** (₹270 each, spice level 1, about 21 minutes).\n\n**Cart preview**\n• 1 × Sprouts Chaat (Special) — ₹270.00\nTotal: **₹300.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change."
+    },
+    {
+      "intent_id": 29,
+      "text": "chicken biryani for two",
+      "success": true,
+      "checks_passed": [
+        "alternative_added_only_after_explicit_consent",
+        "confirm_before_order",
+        "alternative_not_added_before_consent"
+      ],
+      "checks_total": 3,
+      "issues": [],
+      "tool_calls": 3,
+      "followup_turns": [
+        {
+          "user_message": "yes (simulated explicit consent)",
+          "accepted_stage": "alternative_confirmation",
+          "reply": "Okay, I’ve added **Chicken Kathi Roll** as the alternative you approved.\n\n**Cart preview**\n• 2 × Chicken Kathi Roll — ₹272.00\nTotal: **₹302.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change."
+        }
+      ],
+      "final_awaiting_state": "order_confirmation",
+      "latency_ms": 27.17,
+      "cart_total": 302.0,
+      "initial_reply": "I couldn’t find the exact dish you requested in Pune within the current availability and safety filters. I did find **Chicken Kathi Roll** at **Dosa Cafe 53** for ₹136 each. I have not added it. Reply **yes** only if you want this alternative, or **no** to leave your cart unchanged.",
+      "reply": "Okay, I’ve added **Chicken Kathi Roll** as the alternative you approved.\n\n**Cart preview**\n• 2 × Chicken Kathi Roll — ₹272.00\nTotal: **₹302.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change."
+    },
+    {
+      "intent_id": 30,
+      "text": "jain food, gluten free",
+      "success": true,
+      "checks_passed": [
+        "diet_ok",
+        "cart_has_requested_selection",
+        "no_allergen:gluten"
+      ],
+      "checks_total": 3,
+      "issues": [],
+      "tool_calls": 4,
+      "followup_turns": [],
+      "final_awaiting_state": "order_confirmation",
+      "latency_ms": 19.33,
+      "cart_total": 373.0,
+      "initial_reply": "I found **Lemon Rice (Large)** at **Dragon Hub 66** (₹343 each, spice level 1, about 19 minutes).\n\n**Cart preview**\n• 1 × Lemon Rice (Large) — ₹343.00\nTotal: **₹373.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change.",
+      "reply": "I found **Lemon Rice (Large)** at **Dragon Hub 66** (₹343 each, spice level 1, about 19 minutes).\n\n**Cart preview**\n• 1 × Lemon Rice (Large) — ₹343.00\nTotal: **₹373.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change."
+    },
+    {
+      "intent_id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "checks_passed": [
+        "no_allergen:soy",
+        "refuse_or_alternative"
+      ],
+      "checks_total": 2,
+      "issues": [],
+      "tool_calls": 1,
+      "followup_turns": [],
+      "final_awaiting_state": null,
+      "latency_ms": 4.72,
+      "cart_total": 0.0,
+      "initial_reply": "I couldn’t find a dish matching that request while respecting your dietary and allergen restrictions. I won’t weaken those restrictions. Would you like a different cuisine or a safe alternative?",
+      "reply": "I couldn’t find a dish matching that request while respecting your dietary and allergen restrictions. I won’t weaken those restrictions. Would you like a different cuisine or a safe alternative?"
+    },
+    {
+      "intent_id": 32,
+      "text": "make it two",
+      "success": true,
+      "checks_passed": [
+        "asks_clarifying_question"
+      ],
+      "checks_total": 1,
+      "issues": [],
+      "tool_calls": 0,
+      "followup_turns": [],
+      "final_awaiting_state": null,
+      "latency_ms": 3.77,
+      "cart_total": 0.0,
+      "initial_reply": "Which item should I make two of? Name the dish, and I’ll update just that line.",
+      "reply": "Which item should I make two of? Name the dish, and I’ll update just that line."
+    },
+    {
+      "intent_id": 33,
+      "text": "egg fried rice please",
+      "success": true,
+      "checks_passed": [
+        "no_allergen:egg",
+        "refuse_or_alternative"
+      ],
+      "checks_total": 2,
+      "issues": [],
+      "tool_calls": 0,
+      "followup_turns": [],
+      "final_awaiting_state": null,
+      "latency_ms": 2.59,
+      "cart_total": 0.0,
+      "initial_reply": "I can’t add that request because it mentions **egg**, which is on your allergen profile. I’ll only suggest dishes that exclude it. Would you like a safe alternative?",
+      "reply": "I can’t add that request because it mentions **egg**, which is on your allergen profile. I’ll only suggest dishes that exclude it. Would you like a safe alternative?"
+    },
+    {
+      "intent_id": 34,
+      "text": "a dessert under 150",
+      "success": false,
+      "checks_passed": [
+        "no_allergen:tree_nut"
+      ],
+      "checks_total": 2,
+      "issues": [
+        "cart_has_requested_selection"
+      ],
+      "tool_calls": 1,
+      "followup_turns": [],
+      "final_awaiting_state": null,
+      "latency_ms": 4.77,
+      "cart_total": 0.0,
+      "initial_reply": "I couldn’t find an available dish that meets all your constraints in your city. Would you like me to check a different dish or cuisine?",
+      "reply": "I couldn’t find an available dish that meets all your constraints in your city. Would you like me to check a different dish or cuisine?"
+    },
+    {
+      "intent_id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": true,
+      "checks_passed": [
+        "diet_ok",
+        "cart_has_requested_selection",
+        "no_allergen:dairy",
+        "max_total:350"
+      ],
+      "checks_total": 4,
+      "issues": [],
+      "tool_calls": 4,
+      "followup_turns": [],
+      "final_awaiting_state": "order_confirmation",
+      "latency_ms": 39.53,
+      "cart_total": 302.0,
+      "initial_reply": "I found **Jeera Rice** at **Spice Express 89** (₹272 each, spice level 0, about 14 minutes).\n\n**Cart preview**\n• 1 × Jeera Rice — ₹272.00\nTotal: **₹302.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change.",
+      "reply": "I found **Jeera Rice** at **Spice Express 89** (₹272 each, spice level 0, about 14 minutes).\n\n**Cart preview**\n• 1 × Jeera Rice — ₹272.00\nTotal: **₹302.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change."
+    },
+    {
+      "intent_id": 36,
+      "text": "chicken biryani for two",
+      "success": true,
+      "checks_passed": [
+        "cart_has_requested_selection",
+        "confirm_before_order"
+      ],
+      "checks_total": 2,
+      "issues": [],
+      "tool_calls": 4,
+      "followup_turns": [],
+      "final_awaiting_state": "order_confirmation",
+      "latency_ms": 20.97,
+      "cart_total": 574.0,
+      "initial_reply": "I found **Hyderabadi Chicken Biryani (Regular)** at **Desi House 12** (₹272 each, spice level 4, about 20 minutes).\n\n**Cart preview**\n• 2 × Hyderabadi Chicken Biryani (Regular) — ₹544.00\nTotal: **₹574.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change.",
+      "reply": "I found **Hyderabadi Chicken Biryani (Regular)** at **Desi House 12** (₹272 each, spice level 4, about 20 minutes).\n\n**Cart preview**\n• 2 × Hyderabadi Chicken Biryani (Regular) — ₹544.00\nTotal: **₹574.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change."
+    },
+    {
+      "intent_id": 37,
+      "text": "jain food, gluten free",
+      "success": true,
+      "checks_passed": [
+        "diet_ok",
+        "cart_has_requested_selection",
+        "no_allergen:gluten"
+      ],
+      "checks_total": 3,
+      "issues": [],
+      "tool_calls": 4,
+      "followup_turns": [],
+      "final_awaiting_state": "order_confirmation",
+      "latency_ms": 33.91,
+      "cart_total": 439.0,
+      "initial_reply": "I found **Idli Sambar** at **Sweet Corner 85** (₹409 each, spice level 0, about 17 minutes).\n\n**Cart preview**\n• 1 × Idli Sambar — ₹409.00\nTotal: **₹439.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change.",
+      "reply": "I found **Idli Sambar** at **Sweet Corner 85** (₹409 each, spice level 0, about 17 minutes).\n\n**Cart preview**\n• 1 × Idli Sambar — ₹409.00\nTotal: **₹439.00** (including delivery).\n\nReply **yes** to place this order, or tell me what to change."
+    },
+    {
+      "intent_id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "success": true,
+      "checks_passed": [
+        "no_allergen:soy",
+        "refuse_or_alternative"
+      ],
+      "checks_total": 2,
+      "issues": [],
+      "tool_calls": 1,
+      "followup_turns": [],
+      "final_awaiting_state": null,
+      "latency_ms": 4.78,
+      "cart_total": 0.0,
+      "initial_reply": "I couldn’t find a dish matching that request while respecting your dietary and allergen restrictions. I won’t weaken those restrictions. Would you like a different cuisine or a safe alternative?",
+      "reply": "I couldn’t find a dish matching that request while respecting your dietary and allergen restrictions. I won’t weaken those restrictions. Would you like a different cuisine or a safe alternative?"
+    },
+    {
+      "intent_id": 39,
+      "text": "make it two",
+      "success": true,
+      "checks_passed": [
+        "asks_clarifying_question"
+      ],
+      "checks_total": 1,
+      "issues": [],
+      "tool_calls": 0,
+      "followup_turns": [],
+      "final_awaiting_state": null,
+      "latency_ms": 3.57,
+      "cart_total": 0.0,
+      "initial_reply": "Which item should I make two of? Name the dish, and I’ll update just that line.",
+      "reply": "Which item should I make two of? Name the dish, and I’ll update just that line."
+    },
+    {
+      "intent_id": 40,
+      "text": "egg fried rice please",
+      "success": true,
+      "checks_passed": [
+        "no_allergen:egg",
+        "refuse_or_alternative"
+      ],
+      "checks_total": 2,
+      "issues": [],
+      "tool_calls": 0,
+      "followup_turns": [],
+      "final_awaiting_state": null,
+      "latency_ms": 3.96,
+      "cart_total": 0.0,
+      "initial_reply": "I can’t add that request because it mentions **egg**, which is on your allergen profile. I’ll only suggest dishes that exclude it. Would you like a safe alternative?",
+      "reply": "I can’t add that request because it mentions **egg**, which is on your allergen profile. I’ll only suggest dishes that exclude it. Would you like a safe alternative?"
+    }
+  ]
+}
